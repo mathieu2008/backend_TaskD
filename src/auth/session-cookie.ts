@@ -15,7 +15,6 @@ export class SessionCookie {
       httpOnly: true,
       secure: this.config.get('NODE_ENV') === 'production',
       sameSite: 'lax',
-      maxAge: this.config.get('SESSION_TTL_DAYS') * 24 * 60 * 60 * 1000,
       path: '/',
     });
   }

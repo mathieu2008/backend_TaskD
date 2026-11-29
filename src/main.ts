@@ -9,9 +9,7 @@ import type { Env } from './config/env';
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule);
   configureApp(app);
-
   const config = app.get<ConfigService<Env, true>>(ConfigService);
-
   // Swagger is never exposed in production (security rule).
   if (config.get('NODE_ENV') !== 'production') {
     const document = new DocumentBuilder()
@@ -21,8 +19,10 @@ async function bootstrap(): Promise<void> {
       .build();
     SwaggerModule.setup('api/docs', app, SwaggerModule.createDocument(app, document));
   }
-
-  await app.listen(config.get('PORT'));
+  
+   const port = process.env.PORT ?? 3001;
+await app.listen(port);
+console.log(`Service démarré sur http://localhost:${port}/api/docs`);
 }
 
 void bootstrap();

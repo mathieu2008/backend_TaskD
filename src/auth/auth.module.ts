@@ -17,13 +17,12 @@ import { UsersController } from './users.controller';
   imports: [
     UsersModule,
     JwtModule.registerAsync({
-      inject: [ConfigService],
-      useFactory: (config: ConfigService<Env, true>) => ({
-        secret: config.get('JWT_SECRET'),
-        signOptions: { algorithm: 'HS256', expiresIn: config.get('SESSION_TTL_DAYS') * 24 * 60 * 60 },
-        verifyOptions: { algorithms: ['HS256'] },
-      }),
-    }),
+    inject: [ConfigService],
+    useFactory: (c: ConfigService) => ({
+    secret: c.getOrThrow<string>("JWT_PUBLIC_KEY"),
+    verifyOptions: { algorithms: ["HS256"] },
+  }),
+}),
   ],
   controllers: [UsersController, SessionsController],
   providers: [

@@ -13,8 +13,6 @@ export function configureApp(app: INestApplication): void {
   app.setGlobalPrefix('api/v1', { exclude: ['health'] });
   app.use(helmet());
   app.use(cookieParser());
-  app.enableCors({ origin: config.get('CORS_ORIGIN'), credentials: true });
-
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
