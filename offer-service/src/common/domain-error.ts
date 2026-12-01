@@ -27,3 +27,21 @@ export class InvalidDeadlineError extends DomainError {
 export class UnknownSkillError extends DomainError {
   constructor() { super("UNKNOWN_SKILL", "Compétence inconnue"); }
 }
+export class TaskNotFoundError extends DomainError {
+  constructor() { super("TASK_NOT_FOUND", "Tâche introuvable"); }
+}
+export class TaskNotOpenError extends DomainError {
+  constructor() { super("TASK_NOT_OPEN", "Cette tâche n'accepte plus de candidatures"); }
+}
+export class NotCollaboratorError extends DomainError {
+  constructor() { super("NOT_COLLABORATOR", "Seul un collaborateur peut postuler"); }
+}
+export class ProfileIncompleteError extends DomainError {
+  constructor() { super("PROFILE_INCOMPLETE", "Complétez votre profil métier et votre CV"); }
+}
+export class CannotApplyToOwnTaskError extends DomainError {
+  constructor() { super("CANNOT_APPLY_TO_OWN_TASK", "Vous ne pouvez pas postuler à votre propre tâche"); }
+}
+export class AlreadyAppliedError extends DomainError {
+  constructor() { super("ALREADY_APPLIED", "Vous avez déjà postulé à cette tâche"); }
+}
