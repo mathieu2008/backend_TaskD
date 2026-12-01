@@ -34,5 +34,6 @@ import { UsersController } from './users.controller';
     { provide: Mailer, useClass: ConsoleMailer },
     { provide: Clock, useClass: SystemClock },
   ],
+  exports: [SessionTokens, JwtAuthGuard]
 })
 export class AuthModule {}
