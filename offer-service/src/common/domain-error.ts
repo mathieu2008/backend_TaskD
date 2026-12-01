@@ -45,3 +45,15 @@ export class CannotApplyToOwnTaskError extends DomainError {
 export class AlreadyAppliedError extends DomainError {
   constructor() { super("ALREADY_APPLIED", "Vous avez déjà postulé à cette tâche"); }
 }
+export class ApplicationNotFoundError extends DomainError {
+  constructor() { super("APPLICATION_NOT_FOUND", "Candidature introuvable"); }
+}
+export class ApplicationAlreadyDecidedError extends DomainError {
+  constructor() { super("APPLICATION_ALREADY_DECIDED", "Cette candidature a déjà reçu une décision"); }
+}
+export class InvalidAmountError extends DomainError {
+  constructor() { super("INVALID_AMOUNT", "Le montant doit être compris dans le budget de la tâche"); }
+}
+export class NoPlacesLeftError extends DomainError {
+  constructor() { super("NO_PLACES_LEFT", "Toutes les places de cette tâche sont attribuées"); }
+}

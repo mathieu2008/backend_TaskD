@@ -8,4 +8,10 @@ export class ApplicationsService {
   apply(taskId: string, collaboratorId: string, message?: string) {
     return this.applications.create(taskId, collaboratorId, message);
   }
+  decide(
+    taskId: string, collaboratorId: string, delegatorId: string,
+    decision: { status: "selected" | "rejected"; agreedAmount?: number; rejectionReason?: string },
+  ) {
+    return this.applications.decide(taskId, collaboratorId, delegatorId, decision);
+  }
 }
