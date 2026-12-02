@@ -20,4 +20,4 @@ async function bootstrap() {
 await app.listen(port);
 console.log(`Service démarré sur http://localhost:${port}/api/docs`);
 }
-bootstrap();
+void bootstrap();

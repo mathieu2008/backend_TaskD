@@ -13,7 +13,7 @@ export class JwtAuthGuard implements CanActivate {
     try {
       request.user = await this.jwt.verifyAsync(token);
       return true;
-    } catch (error) {
+    } catch {
   throw new UnauthorizedException();
 }
   }
