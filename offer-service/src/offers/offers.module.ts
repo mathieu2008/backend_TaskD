@@ -8,11 +8,14 @@ import { TasksController } from './tasks.controller.js';
 import { ApplicationsController } from './applications.controller.js';
 import { ApplicationsService } from './applications.service.js';
 import { ApplicationsRepository } from './applications.repository.js';
+import { SkillsController } from "./skills.controller.js";
+import { SkillsService } from "./skills.service.js";
+import { SkillsRepository } from "./skills.repository.js";
 
 @Module({
-  controllers: [OffersController, TasksController, ApplicationsController],
+  controllers: [OffersController, TasksController, ApplicationsController, SkillsController],
   providers: [OffersService, OffersRepository, TasksService, TasksRepository, ApplicationsService, 
-    ApplicationsRepository,
+    ApplicationsRepository, SkillsRepository, SkillsRepository, SkillsService
 
   ],
 })
